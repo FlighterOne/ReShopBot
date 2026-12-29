@@ -745,7 +745,11 @@ dialog>button{background:transparent;color:#fff;border-color:#ffffff80}
 @media(max-width:767px){.catalog-page{padding:26px 0 55px}.catalog-back{margin-bottom:24px}.catalog-heading{align-items:flex-start;gap:12px;margin-bottom:26px}.catalog-heading h1{font-size:36px;letter-spacing:-1px}.catalog-heading p{font-size:12px;max-width:240px}.catalog-count{font-size:10px;padding-top:35px}.catalog-eyebrow{font-size:8px;letter-spacing:1.3px}.catalog-toolbar{padding-top:19px;margin-bottom:21px;gap:13px}.catalog-design-note{font-size:9px;max-width:140px}.catalog-grid{grid-template-columns:minmax(0,1fr);gap:18px;max-width:440px;margin-inline:auto}.catalog-card-body{padding:24px}.catalog-item-title{font-size:22px}.catalog-specs>span{font-size:11px}.catalog-price strong{font-size:20px}.catalog-details-button{min-height:47px;font-size:13px}.catalog-product-layout{grid-template-columns:minmax(0,1fr)}.catalog-product-photo{min-height:0;aspect-ratio:1.15;padding:30px 30px 18px}.catalog-product-photo img{max-height:300px}.catalog-product-copy{padding:27px 25px 30px}.catalog-product-copy h2{font-size:26px}.catalog-product-copy p{font-size:12px}}
 @media(hover:none){.catalog-card:hover,.catalog-image-button:hover img{transform:none}}
 
-  </style>
+  
+    dialog.legal-dialog > .legal-close { position:sticky; top:0; float:right; z-index:5; display:grid; place-items:center; width:42px; height:42px; padding:0; margin:0 0 12px 12px; border:1px solid #fff; border-radius:50%; background:#fff; color:#111; font-size:29px; line-height:1; cursor:pointer; opacity:1; }
+    dialog.legal-dialog > .legal-close:hover { background:#e5e5e5; color:#000; }
+    dialog.legal-dialog > .legal-close:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+</style>
 </head>
 <body>
 
@@ -837,13 +841,7 @@ dialog>button{background:transparent;color:#fff;border-color:#ffffff80}
     </div>
   </footer>
 
-<dialog id="privacy" style="max-width:900px;max-height:85vh;overflow:auto;padding:32px;background:#141414;color:white;border:1px solid #444;border-radius:20px"><button onclick="this.closest('dialog').close()">Закрыть</button>
-  <header>
-    <div class="container header-inner">
-      <a href="index.html" class="back">← На главную</a>
-      <a href="https://t.me/ReShopManager" target="_blank" rel="noopener noreferrer" class="btn">Написать</a>
-    </div>
-  </header>
+<dialog class="legal-dialog" id="privacy" style="max-width:900px;max-height:85vh;overflow:auto;padding:32px;background:#141414;color:white;border:1px solid #444;border-radius:20px"><button type="button" class="legal-close" aria-label="Закрыть документ" onclick="this.closest('dialog').close()">×</button>
 
   <div class="container content">
     <h1>Политика конфиденциальности</h1>
@@ -937,13 +935,7 @@ dialog>button{background:transparent;color:#fff;border-color:#ffffff80}
   <footer>
     <div class="container">© 2026 ReShop Iphone's. Все права защищены.</div>
   </footer>
-</dialog><dialog id="terms" style="max-width:900px;max-height:85vh;overflow:auto;padding:32px;background:#141414;color:white;border:1px solid #444;border-radius:20px"><button onclick="this.closest('dialog').close()">Закрыть</button>
-  <header>
-    <div class="container header-inner">
-      <a href="index.html" class="back">← На главную</a>
-      <a href="https://t.me/ReShopManager" target="_blank" rel="noopener noreferrer" class="btn">Написать</a>
-    </div>
-  </header>
+</dialog><dialog class="legal-dialog" id="terms" style="max-width:900px;max-height:85vh;overflow:auto;padding:32px;background:#141414;color:white;border:1px solid #444;border-radius:20px"><button type="button" class="legal-close" aria-label="Закрыть документ" onclick="this.closest('dialog').close()">×</button>
 
   <div class="container content">
     <h1>Пользовательское соглашение</h1>
@@ -1244,7 +1236,7 @@ dialog>button{background:transparent;color:#fff;border-color:#ffffff80}
       return payload;
     } catch (error) {
       if (error.status) throw error;
-      throw new Error('Не удалось связаться с ReShop. Проверьте интернет и попробуйте ещё раз.');
+      throw new Error('Сервис ReShop временно недоступен. Попробуйте ещё раз немного позже.');
     } finally { clearTimeout(timer); }
   }
   function stopPolling() { clearTimeout(pollTimer); pollVersion++; }
