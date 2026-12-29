@@ -753,6 +753,8 @@ dialog>button{background:transparent;color:#fff;border-color:#ffffff80}
 .catalog-heading{align-items:center}.catalog-heading h1{margin:0}.catalog-filter-toggle{gap:14px;min-height:44px}.catalog-filter-toggle[aria-expanded="true"]{background:#fff;color:#111}.catalog-filter-toggle span{transition:transform .2s}.catalog-filter-toggle[aria-expanded="true"] span{transform:rotate(180deg)}
 .catalog-filters{margin:0 0 32px;padding:26px;border:1px solid #333;border-radius:20px;background:#151515;display:grid;gap:24px}.catalog-filters[hidden]{display:none}.catalog-filters fieldset{margin:0;padding:0;border:0;min-width:0}.catalog-filters legend,.catalog-filter-label{font-size:13px;font-weight:500;color:#ddd}.catalog-filters legend{margin-bottom:12px}.catalog-filter-label{display:grid;gap:12px}.catalog-segment{display:flex;padding:4px;background:#222;border:1px solid #393939;border-radius:12px;max-width:480px}.catalog-segment label{flex:1;min-width:0}.catalog-segment input,.catalog-grade-options input{position:absolute;opacity:0;width:1px;height:1px}.catalog-segment span{display:block;text-align:center;padding:11px 6px;border-radius:8px;font-size:13px;color:#aaa;transition:background .2s,color .2s}.catalog-segment input:checked+span{background:#fff;color:#111}.catalog-grade-options{display:flex;flex-wrap:wrap;gap:8px}.catalog-grade-options span{display:block;padding:11px 14px;border:1px solid #444;border-radius:10px;font-size:12px;color:#ccc;transition:background .2s,color .2s}.catalog-grade-options input:checked+span{background:#fff;border-color:#fff;color:#111}.catalog-segment label,.catalog-grade-options label{cursor:pointer}.catalog-filters input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}.catalog-filters input[type="search"],.catalog-filters input[type="number"]{width:100%;min-width:0;box-sizing:border-box;border:1px solid #444;border-radius:10px;background:#1e1e1e;color:#fff;padding:13px 14px;font:inherit;font-size:14px;color-scheme:dark}.catalog-filters input:focus-visible{outline:1px solid #fff;outline-offset:2px}.catalog-price-range{display:flex;align-items:center;gap:16px;max-width:480px}.catalog-price-range label{flex:1;min-width:0;display:grid;gap:8px;color:#aaa;font-size:12px}.catalog-price-range>span{padding-top:22px;color:#777}.catalog-filter-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#aaa}.catalog-filter-reset{padding:0;background:none;border:0;color:#ddd;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}@media(max-width:767px){.catalog-filters{padding:18px;gap:21px}.catalog-filter-toggle{font-size:12px;padding:10px 14px}.catalog-grade-options span{padding:10px 11px;font-size:11px}.catalog-price-range{gap:10px}}
 
+
+.catalog-filter-dialog{max-width:560px!important}.catalog-filter-dialog .catalog-filters{margin:24px 0 0;padding:0;border:0;background:transparent}.catalog-filter-dialog .catalog-filters input[type="radio"],.catalog-filter-dialog .catalog-filters input[type="checkbox"]{width:1px;min-height:1px;height:1px;padding:0;margin:0;border:0}.catalog-filter-dialog fieldset[hidden]{display:none}.catalog-filter-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.catalog-filter-actions .btn{width:100%;padding:13px 10px;font-size:12px;min-height:46px}.catalog-filter-result{margin:0;color:#aaa;font-size:12px}.catalog-filter-result:empty{display:none}.catalog-model-field{position:relative;display:grid;gap:12px}.catalog-model-suggestions{max-height:210px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #444;border-radius:12px;background:#1a1a1a;padding:5px;margin-top:-5px}.catalog-model-suggestions[hidden]{display:none}.catalog-model-option{display:block;width:100%;padding:11px 12px;text-align:left;background:transparent;border:0;border-radius:7px;color:#ddd;font:inherit;font-size:13px;cursor:pointer}.catalog-model-option:hover,.catalog-model-option[aria-selected="true"]{background:#fff;color:#111}.catalog-filter-dialog .catalog-segment{max-width:none}.catalog-filter-dialog .catalog-price-range{max-width:none}@media(max-width:359px){.catalog-filter-actions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -799,18 +801,18 @@ dialog>button{background:transparent;color:#fff;border-color:#ffffff80}
 
   <section class="catalog-page" id="catalog-view" aria-labelledby="catalog-title" tabindex="-1" hidden>
     <div class="container">
-      <div class="catalog-heading"><h1 id="catalog-title">Каталог</h1><button type="button" class="btn btn-outline catalog-filter-toggle" id="catalog-filter-toggle" aria-expanded="false" aria-controls="catalog-filters">Фильтры <span aria-hidden="true">⌄</span></button></div>
-      <form id="catalog-filters" class="catalog-filters" hidden>
+      <div class="catalog-heading"><h1 id="catalog-title">Каталог</h1><button type="button" class="btn btn-outline catalog-filter-toggle" id="catalog-filter-toggle" aria-expanded="false" aria-haspopup="dialog" aria-controls="catalog-filter-dialog">Фильтры <span aria-hidden="true">⌄</span></button></div>
+      <dialog id="catalog-filter-dialog" class="auth-dialog catalog-filter-dialog" aria-labelledby="catalog-filter-title"><button type="button" class="auth-close" id="catalog-filter-close" aria-label="Закрыть фильтры">×</button><h2 id="catalog-filter-title">Фильтры</h2><form id="catalog-filters" class="catalog-filters">
         <fieldset><legend>Тип устройства</legend><div class="catalog-segment">
           <label><input type="radio" name="device-type" value="new"><span>Новый</span></label><label><input type="radio" name="device-type" value="used"><span>Б/у</span></label><label><input type="radio" name="device-type" value="any" checked><span>Не важно</span></label>
         </div></fieldset>
-        <fieldset><legend>Состояние</legend><div class="catalog-grade-options">
+        <fieldset id="catalog-grade-field"><legend>Состояние</legend><div class="catalog-grade-options">
           <label><input type="checkbox" name="grade" value="excellent"><span>Отличное</span></label><label><input type="checkbox" name="grade" value="good"><span>Хорошее</span></label><label><input type="checkbox" name="grade" value="fair"><span>Среднее</span></label><label><input type="checkbox" name="grade" value="satisfactory"><span>Удовлетворительное</span></label><label><input type="checkbox" name="grade" value="parts"><span>Не работает (запчасти)</span></label>
         </div></fieldset>
-        <label class="catalog-filter-label" for="catalog-model">Модель iPhone<input id="catalog-model" type="search" list="catalog-models" placeholder="Начните вводить модель" autocomplete="off"><datalist id="catalog-models"></datalist></label>
+        <div class="catalog-model-field"><label class="catalog-filter-label" for="catalog-model">Модель iPhone</label><input id="catalog-model" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="catalog-model-suggestions" placeholder="Начните вводить модель" autocomplete="off"><div id="catalog-model-suggestions" class="catalog-model-suggestions" role="listbox" aria-label="Модели iPhone" hidden></div></div>
         <fieldset><legend>Цена, ₽</legend><div class="catalog-price-range"><label for="catalog-price-min">От<input id="catalog-price-min" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label><span aria-hidden="true">—</span><label for="catalog-price-max">До<input id="catalog-price-max" type="number" min="0" step="1" inputmode="numeric" placeholder="Любая"></label></div></fieldset>
-        <div class="catalog-filter-actions"><button type="reset" class="catalog-filter-reset">Сбросить фильтры</button><span id="catalog-filter-result" role="status" aria-live="polite"></span></div>
-      </form>
+        <p id="catalog-filter-result" class="catalog-filter-result" role="status" aria-live="polite"></p><div class="catalog-filter-actions"><button type="reset" class="btn btn-outline">Сбросить фильтры</button><button type="submit" class="btn btn-primary">Сохранить фильтры</button></div>
+      </form></dialog>
       <div class="catalog-state" id="catalog-state" role="status" aria-live="polite"><p id="catalog-state-text">Загружаем устройства…</p><button type="button" class="btn btn-outline" id="catalog-retry" hidden>Попробовать ещё раз</button></div>
       <div class="catalog-grid" id="catalog-grid" hidden></div>
     </div>
@@ -1455,6 +1457,7 @@ dialog>button{background:transparent;color:#fff;border-color:#ffffff80}
     document.documentElement.dataset.page = 'home';
     document.title = homeTitle;
     if (productDialog.open) productDialog.close();
+    if (filterDialog.open) filterDialog.close();
     if (clearHash && location.hash === '#catalog') history.replaceState(null, '', location.pathname + location.search);
   }
   function catalogStatus(text, error = false) {
@@ -1478,24 +1481,67 @@ dialog>button{background:transparent;color:#fff;border-color:#ffffff80}
   const filterForm = el('catalog-filters');
   // Model names verified against Apple Support: https://support.apple.com/en-us/108044
   const iphoneModels = ["iPhone Duo", "iPhone 18 Pro Max", "iPhone 18 Pro", "iPhone 17e", "iPhone 17 Pro Max", "iPhone 17 Pro", "iPhone 17", "iPhone Air", "iPhone 16e", "iPhone 16 Pro Max", "iPhone 16 Pro", "iPhone 16 Plus", "iPhone 16", "iPhone 15 Pro Max", "iPhone 15 Pro", "iPhone 15 Plus", "iPhone 15", "iPhone 14 Pro Max", "iPhone 14 Pro", "iPhone 14 Plus", "iPhone 14", "iPhone 13 Pro Max", "iPhone 13 Pro", "iPhone 13", "iPhone 13 mini", "iPhone 12 Pro Max", "iPhone 12 Pro", "iPhone 12", "iPhone 12 mini", "iPhone 11 Pro Max", "iPhone 11 Pro", "iPhone 11", "iPhone SE (3-го поколения, 2022)", "iPhone SE (2-го поколения, 2020)", "iPhone XS Max", "iPhone XS", "iPhone XR", "iPhone X", "iPhone 8 Plus", "iPhone 8", "iPhone 7 Plus", "iPhone 7", "iPhone SE (1-го поколения, 2016)", "iPhone 6s Plus", "iPhone 6s", "iPhone 6 Plus", "iPhone 6", "iPhone 5s", "iPhone 5c", "iPhone 5", "iPhone 4s", "iPhone 4", "iPhone 3GS", "iPhone 3G", "iPhone"];
-  iphoneModels.forEach(name => { const option = document.createElement('option'); option.value = name; el('catalog-models').append(option); });
+  const filterDialog = el('catalog-filter-dialog');
+  const modelInput = el('catalog-model'), suggestions = el('catalog-model-suggestions');
+  let appliedFilters = { kind: 'any', grades: [], model: '', low: '', high: '' };
+  let suggestionIndex = -1;
+  function readFilterDraft() {
+    return { kind: filterForm.querySelector('[name="device-type"]:checked').value, grades: Array.from(filterForm.querySelectorAll('[name="grade"]:checked'), input => input.value), model: modelInput.value, low: el('catalog-price-min').value, high: el('catalog-price-max').value };
+  }
+  function updateGradeVisibility() {
+    const isNew = filterForm.querySelector('[name="device-type"]:checked').value === 'new';
+    el('catalog-grade-field').hidden = isNew;
+    filterForm.querySelectorAll('[name="grade"]').forEach(input => { input.disabled = isNew; if (isNew) input.checked = false; });
+  }
+  function restoreFilterDraft() {
+    filterForm.querySelectorAll('[name="device-type"]').forEach(input => input.checked = input.value === appliedFilters.kind);
+    filterForm.querySelectorAll('[name="grade"]').forEach(input => input.checked = appliedFilters.grades.includes(input.value));
+    modelInput.value = appliedFilters.model; el('catalog-price-min').value = appliedFilters.low; el('catalog-price-max').value = appliedFilters.high;
+    el('catalog-price-max').setCustomValidity(''); el('catalog-filter-result').textContent = '';
+    updateGradeVisibility(); hideModelSuggestions();
+  }
+  function hideModelSuggestions() { suggestions.hidden = true; modelInput.setAttribute('aria-expanded', 'false'); modelInput.removeAttribute('aria-activedescendant'); suggestionIndex = -1; }
+  function showModelSuggestions() {
+    const query = normalizeModel(modelInput.value).replace(/^iphone\s*/, '');
+    const matches = iphoneModels.filter(name => normalizeModel(name).includes(query));
+    suggestions.replaceChildren(); suggestionIndex = -1;
+    modelInput.removeAttribute('aria-activedescendant');
+    matches.forEach((name, index) => {
+      const option = document.createElement('button'); option.type = 'button'; option.className = 'catalog-model-option'; option.id = 'catalog-model-option-' + index; option.setAttribute('role', 'option'); option.setAttribute('aria-selected', 'false'); option.tabIndex = -1; option.textContent = name;
+      option.addEventListener('click', () => { modelInput.value = name; modelInput.focus(); hideModelSuggestions(); });
+      suggestions.append(option);
+    });
+    suggestions.hidden = !matches.length; modelInput.setAttribute('aria-expanded', String(matches.length > 0));
+  }
+  modelInput.addEventListener('focus', showModelSuggestions);
+  modelInput.addEventListener('input', showModelSuggestions);
+  modelInput.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !suggestions.hidden) { event.preventDefault(); event.stopPropagation(); hideModelSuggestions(); return; }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault(); if (suggestions.hidden) showModelSuggestions();
+      const options = Array.from(suggestions.children); if (!options.length) return;
+      suggestionIndex = (suggestionIndex + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
+      options.forEach((option,index) => option.setAttribute('aria-selected', String(index === suggestionIndex)));
+      modelInput.setAttribute('aria-activedescendant', options[suggestionIndex].id); options[suggestionIndex].scrollIntoView?.({block:'nearest'});
+    } else if (event.key === 'Enter' && !suggestions.hidden && suggestionIndex >= 0) { event.preventDefault(); suggestions.children[suggestionIndex].click(); }
+  });
+  filterDialog.addEventListener('focusout', () => setTimeout(() => { if (!el('catalog-model-suggestions').contains(document.activeElement) && document.activeElement !== modelInput) hideModelSuggestions(); }, 0));
+  filterDialog.addEventListener('click', event => { if (!event.target.closest('.catalog-model-field')) hideModelSuggestions(); });
   const normalizeModel = value => String(value || '').toLowerCase().replace(/айфон/g, 'iphone').replace(/\s+/g, ' ').trim();
   function matchesCatalogFilters(item) {
-    const kind = filterForm.querySelector('[name="device-type"]:checked').value;
+    const { kind, grades, low, high } = appliedFilters;
     const condition = String(item.condition || '').toLowerCase();
     const itemKind = item.device_type || (/б\/?у|used/.test(condition) ? 'used' : /нов|new/.test(condition) ? 'new' : '');
     if (kind !== 'any' && kind !== itemKind) return false;
-    const grades = Array.from(filterForm.querySelectorAll('[name="grade"]:checked'), input => input.value);
     const gradeNames = { 'отличное':'excellent', 'хорошее':'good', 'среднее':'fair', 'удовлетворительное':'satisfactory', 'не работает (запчасти)':'parts' };
     const grade = item.grade || gradeNames[String(item.cosmetic_condition || item.condition || '').toLowerCase()];
     if (grades.length && !grades.includes(grade)) return false;
-    const model = normalizeModel(el('catalog-model').value);
+    const model = normalizeModel(appliedFilters.model);
     if (model) {
       const title = normalizeModel(item.model || item.title);
       const exact = iphoneModels.some(name => normalizeModel(name) === model);
       if (exact ? title !== model : !title.includes(model.replace(/^iphone /, ''))) return false;
     }
-    const low = el('catalog-price-min').value, high = el('catalog-price-max').value;
     if (low !== '' || high !== '') {
       if (typeof item.price_rub !== 'number' || !Number.isFinite(item.price_rub)) return false;
       if (low !== '' && item.price_rub < Number(low)) return false;
@@ -1504,22 +1550,27 @@ dialog>button{background:transparent;color:#fff;border-color:#ffffff80}
     return true;
   }
   el('catalog-filter-toggle').addEventListener('click', () => {
-    const open = filterForm.hidden;
-    filterForm.hidden = !open;
-    el('catalog-filter-toggle').setAttribute('aria-expanded', String(open));
+    restoreFilterDraft();
+    if (!filterDialog.open) filterDialog.showModal();
+    el('catalog-filter-toggle').setAttribute('aria-expanded', 'true');
   });
-  filterForm.addEventListener('submit', event => event.preventDefault());
-  function applyCatalogFilters() {
-    const low = el('catalog-price-min'), high = el('catalog-price-max');
-    const invalid = low.value !== '' && high.value !== '' && Number(low.value) > Number(high.value);
-    high.setCustomValidity(invalid ? 'Цена «до» должна быть не меньше цены «от».' : '');
-    if (catalogPage.hidden || !token || !user) return;
-    renderCatalog(catalogItems);
-    if (invalid) el('catalog-filter-result').textContent = 'Проверьте диапазон: «от» больше «до».';
-  }
-  filterForm.addEventListener('input', applyCatalogFilters);
-  filterForm.addEventListener('change', applyCatalogFilters);
-  filterForm.addEventListener('reset', () => setTimeout(applyCatalogFilters, 0));
+  el('catalog-filter-close').addEventListener('click', () => filterDialog.close());
+  filterDialog.addEventListener('close', () => { hideModelSuggestions(); el('catalog-filter-toggle').setAttribute('aria-expanded', 'false'); });
+  filterForm.addEventListener('change', updateGradeVisibility);
+  filterForm.addEventListener('input', () => { el('catalog-price-max').setCustomValidity(''); el('catalog-filter-result').textContent = ''; });
+  filterForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const draft = readFilterDraft();
+    if (draft.low !== '' && draft.high !== '' && Number(draft.low) > Number(draft.high)) {
+      el('catalog-price-max').setCustomValidity('Цена «до» должна быть не меньше цены «от».');
+      el('catalog-price-max').reportValidity(); return;
+    }
+    if (!filterForm.reportValidity()) return;
+    appliedFilters = draft;
+    if (!catalogPage.hidden && token && user) renderCatalog(catalogItems);
+    filterDialog.close();
+  });
+  filterForm.addEventListener('reset', () => setTimeout(() => { updateGradeVisibility(); hideModelSuggestions(); el('catalog-price-max').setCustomValidity(''); el('catalog-filter-result').textContent = ''; }, 0));
 
   function renderCatalog(items) {
     catalogItems = items;
