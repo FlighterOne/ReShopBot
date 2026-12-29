@@ -850,5 +850,48 @@
   <footer>
     <div class="container">© 2026 ReShop Iphone's. Все права защищены.</div>
   </footer>
-</dialog></body>
+</dialog>
+<script>
+  // Frontend: GitHub Pages. Backend: Amvera. Never put private API keys here.
+  (() => {
+    'use strict';
+    const API_BASE = 'https://reshop-stavka.waw0.amvera.tech';
+    async function getPublic(path) {
+      if (!path.startsWith('/api/public/')) throw new Error('Public API path required');
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const response = await fetch(API_BASE + path, {
+          method: 'GET', mode: 'cors', credentials: 'omit',
+          headers: { Accept: 'application/json' }, signal: controller.signal
+        });
+        if (!response.ok) throw new Error('ReShop API: HTTP ' + response.status);
+        return await response.json();
+      } finally { clearTimeout(timer); }
+    }
+    function telegramURL(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' && url.hostname === 't.me' && !url.username && !url.password ? url.href : null;
+      } catch { return null; }
+    }
+    const ready = getPublic('/api/public/config').then(config => {
+      const channel = telegramURL(config.channel_url);
+      const manager = telegramURL(config.manager_url);
+      document.querySelectorAll('a[href^="https://t.me/"]').forEach(link => {
+        const path = new URL(link.href).pathname.toLowerCase();
+        if (channel && (path === '/reshopiphone' || path === '/reshop73')) link.href = channel;
+        if (manager && path === '/reshopmanager') link.href = manager;
+      });
+      window.dispatchEvent(new CustomEvent('reshop:ready', { detail: config }));
+      return config;
+    }).catch(error => {
+      // The page and original contact links remain usable during backend downtime.
+      console.warn('ReShop: настройки сервера временно недоступны.', error.message);
+      return null;
+    });
+    window.ReShopAPI = Object.freeze({ baseURL: API_BASE, get: getPublic, ready });
+  })();
+</script>
+</body>
 </html>
